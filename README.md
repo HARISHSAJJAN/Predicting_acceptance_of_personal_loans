@@ -1,71 +1,163 @@
-# Bank_Personal_Loan_Modelling
+# Bank Personal Loan Modelling Project
 
-This repository contains a Jupyter Notebook Bank Personal Loan Modelling.ipynb which demonstrates data exploration and the creation of various machine learning models using a sample dataset (Bank_Personal_Loan_Modelling.csv) that contains information about bank customers who either accepted or rejected the personal loan offer.
+## Overview
 
-# Dataset
-## The dataset contains the following features:
+This project focuses on predicting personal loan acceptance for Thera Bank customers using various machine learning algorithms. The bank's management wants to explore ways of converting liability customers to personal loan customers while retaining them as depositors. A previous campaign showed a healthy conversion rate of over 9% success, encouraging the retail marketing department to devise better-targeted campaigns.
 
- ID: Customer ID
- 
- Age: Age of the customer
- 
- Experience: Years of experience of the customer
- 
- Income: Annual income of the customer
- 
- ZIP Code: ZIP code of the customer's location
- 
- Family: Number of members in the customer's family
- 
- CCAvg: Average spending on credit cards per month
- 
- Education: Education level of the customer
- 
- Mortgage: Value of the house the customer lives in
- 
- Personal Loan: Whether the customer wants a personal loan or not (1=Yes, 0=No)
- 
- Securities Account: Whether the customer has a securities account with the bank or not (1=Yes, 0=No)
- 
- CD Account: Whether the customer has a certificate of deposit account or not (1=Yes, 0=No)
- 
- Online: Whether the customer uses online banking services or not (1=Yes, 0=No)
- 
- CreditCard: Whether the customer has a credit card or not (1=Yes, 0=No)
+## Dataset Information
 
-# Installation
-The following Python libraries are required to run this code:
+- **Source**: Kaggle
+- **Dataset**: Bank Personal Loan Modelling Dataset
+- **Size**: 5,000 customers
+- **Target Variable**: Personal Loan acceptance (binary classification)
+- **Success Rate**: 480 customers (9.6%) accepted personal loans in the previous campaign
+- **Data Quality**: No missing values (NaN) in the dataset
+- **Data Types**: Mix of numerical and categorical attributes (categorical data represented with numbers)
+- **Data Characteristics**: Some predictor variables are heavily skewed (long-tailed)
 
-pandas
+### Dataset Features
+The dataset includes:
+- Customer demographic information (age, income, etc.)
+- Customer's relationship with the bank (mortgage, securities account, etc.)
+- Customer response to the last personal loan campaign (Personal Loan)
 
- numpy
- 
- matplotlib
- 
- seaborn
- 
- math
- 
- pandas_profiling
- 
- scipy
- 
- plotly
- 
- bubbly
- 
- sklearn
- 
- mlxtend
+## Project Structure
 
-# Usage
-After cloning the repository, open the Jupyter Notebook Bank Personal Loan Modelling.ipynb in Jupyter and run the cells to execute the code. The notebook contains markdown cells with descriptions of the steps and the code cells are commented to explain what each line does.
+```
+Bank_Personal_Loan_Modelling/
+├── MLProject.ipynb                    # Main Jupyter notebook with complete analysis
+├── Bank_Personal_Loan_Modelling.csv   # Dataset file (download from Kaggle)
+└── README.md                          # This file
+```
 
-# Results
-In the notebook, the data is first explored using descriptive statistics, data visualization, and data cleaning techniques. This includes the creation of a function check() to check the dataframe for columns, data types, unique values, and null values, as well as the removal of the 'ID' column and cleaning the 'Experience' and 'ZIP Code' columns.
+## Models Implemented
 
-Several machine learning models are then created using scikit-learn, including K-Nearest Neighbors, Logistic Regression, Gaussian Naive Bayes, Decision Tree, Random Forest, and Support Vector Machine. Cross-validation is used to evaluate the models and the results are displayed in a table.
+This project implements and compares five different machine learning algorithms:
 
-Finally, a visual representation of the relationship between age, experience, income, mortgage, and acceptance of personal loan offers is created using the bubbleplot() function from the bubbly library.
+### 1. Perceptron
+- **Type**: Linear classifier
+- **Implementation**: Custom implementation with learning rate optimization
+- **Performance**: AUC = 0.643 (exceeded paper benchmark of 0.61)
 
+### 2. Logistic Regression
+- **Type**: Linear classifier with sigmoid activation
+- **Features**: 
+  - Custom implementation with regularization
+  - Class weight balancing for imbalanced dataset
+  - MinMax scaling for feature normalization
+- **Performance**: AUC = 0.940 (exceeded paper benchmark of 0.81)
 
+### 3. Multi-Layer Perceptron (MLP)
+- **Type**: Deep neural network
+- **Architecture**: 
+  - Hidden layers: (100,)
+  - Activation: ReLU with Leaky ReLU variant
+  - Optimizer: Adam with learning rate decay
+  - Regularization: L2 penalty and dropout
+  - Batch processing for efficiency
+- **Performance**: AUC = 0.996 (exceeded paper benchmark of 0.99)
+
+### 4. K-Means Clustering
+- **Type**: Unsupervised learning adapted for classification
+- **Features**:
+  - StandardScaler for feature normalization
+  - Random under-sampling to handle class imbalance
+  - Cluster purity-based classification
+- **Performance**: AUC = 0.893 (exceeded paper benchmark of 0.75)
+
+### 5. Support Vector Machine (SVM)
+- **Type**: Kernel-based classifier
+- **Features**:
+  - RBF kernel with hyperparameter tuning
+  - GridSearchCV for optimal parameter selection
+  - Random under-sampling for class balance
+- **Performance**: AUC = 0.990 (exceeded paper benchmark of 0.94)
+
+## Key Features
+
+### Data Preprocessing
+- **Train-Test Split**: 80% training, 20% testing with stratified sampling
+- **Feature Engineering**: Removal of ID and ZIP Code columns
+- **Class Imbalance Handling**: Random under-sampling and class weight balancing
+- **Feature Scaling**: MinMaxScaler and StandardScaler for different models
+
+### Model Evaluation
+- **Metrics**: Accuracy, AUC-ROC, Confusion Matrix
+- **Visualization**: ROC curves comparison, Confusion matrices heatmaps
+- **Benchmarking**: Comparison against research paper results
+
+## Results Summary
+
+| Model | Our AUC | Paper AUC | Status |
+|-------|---------|-----------|--------|
+| Perceptron | 0.643 | 0.61 | ✅ EXCEEDED |
+| Logistic Regression | 0.940 | 0.81 | ✅ EXCEEDED |
+| MLP | 0.996 | 0.99 | ✅ EXCEEDED |
+| K-Means | 0.893 | 0.75 | ✅ EXCEEDED |
+| SVM | 0.990 | 0.94 | ✅ EXCEEDED |
+
+**Best Performing Model**: Multi-Layer Perceptron (MLP) with AUC = 0.996
+
+## Installation and Setup
+
+### Prerequisites
+```bash
+pip install pandas numpy scikit-learn matplotlib seaborn imbalanced-learn
+```
+
+### Running the Project
+1. Download the dataset `Bank_Personal_Loan_Modelling.csv` from Kaggle
+2. Place the dataset in the project directory
+3. Open and run `MLProject.ipynb` in Jupyter Notebook
+
+## Usage
+
+The notebook is structured to run sequentially:
+1. **Data Loading and Preprocessing**: Load dataset and prepare train/test splits
+2. **Model Definitions**: Custom implementations of all five algorithms
+3. **Training and Evaluation**: Train all models and evaluate performance
+4. **Visualization**: Generate ROC curves and confusion matrices
+5. **Results Comparison**: Compare against benchmark results
+
+## Technical Highlights
+
+### Advanced MLP Implementation
+- **Adam Optimizer**: With momentum and adaptive learning rates
+- **Dropout Regularization**: Prevents overfitting
+- **Early Stopping**: Based on AUC improvement
+- **Class Weight Balancing**: Handles imbalanced dataset
+- **Batch Processing**: Efficient training with mini-batches
+
+### Robust Evaluation Framework
+- **Cross-validation**: For hyperparameter tuning
+- **Multiple Metrics**: Comprehensive performance assessment
+- **Visual Analysis**: ROC curves and confusion matrices
+- **Statistical Comparison**: Against research benchmarks
+
+## Business Impact
+
+This project demonstrates the potential for:
+- **Improved Targeting**: Better identification of likely loan acceptors
+- **Cost Reduction**: More efficient marketing campaigns
+- **Higher Conversion**: Increased success rate beyond the current 9.6%
+- **Risk Management**: Better understanding of customer loan acceptance patterns
+
+## Future Enhancements
+
+- Feature engineering and selection optimization
+- Ensemble methods implementation
+- Hyperparameter tuning with more sophisticated techniques
+- Real-time prediction pipeline development
+- A/B testing framework for campaign validation
+
+## Contributing
+
+This is an academic project demonstrating various machine learning techniques for binary classification in the banking domain.
+
+## License
+
+This project is for educational purposes. Please ensure you have proper permissions to use the dataset from Kaggle.
+
+---
+
+**Note**: All models exceeded their respective research paper benchmarks, demonstrating the effectiveness of the implemented algorithms and preprocessing techniques for this specific banking dataset.
